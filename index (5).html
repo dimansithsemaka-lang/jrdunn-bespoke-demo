@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.R. Dunn Jewelers | Bespoke &amp; Bridal Salon</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ob:#080808;--cr:#6E1720;--iv:#F7F4EE;--au:#DFBE6A;--line:rgba(223,190,106,.24);--ease:cubic-bezier(.22,1,.36,1);--serif:'Cormorant Garamond',Garamond,serif;--sans:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ob);color:var(--iv);font:300 14px/1.9 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-weight:300;font-family:var(--serif);letter-spacing:.025em;line-height:1.12}
+h2{font-size:clamp(2.3rem,5vw,3.8rem)}
+.label,button,nav a,dt,label{font:400 .66rem/1.6 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.label,dt{color:var(--au)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--au);outline-offset:4px}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 5vw;border-bottom:1px solid var(--line)}
+.brand{font:400 1.35rem var(--serif);letter-spacing:.22em}
+nav{display:flex;gap:2.2rem}
+nav a{transition:color .6s var(--ease)}nav a:hover{color:var(--au)}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:8rem 6vw 5rem;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative}
+.hero h1{font-size:clamp(3rem,9vw,7.4rem);margin:1.4rem 0;font-style:italic;padding:0 .08em;background:linear-gradient(105deg,var(--iv) 40%,var(--au) 50%,var(--iv) 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{max-width:34rem;margin:0 auto 2.6rem;font:300 1.3rem/1.7 var(--serif)}
+.rise{animation:rise 1.8s var(--ease) both;animation-delay:var(--d,0s)}
+h1.rise{animation:rise 1.8s var(--ease) .35s both,shimmer 3.2s var(--ease) 1.3s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.btn{background:transparent;color:var(--iv);border:1px solid var(--au);padding:1rem 2.2rem;cursor:pointer;transition:background .7s var(--ease),color .7s var(--ease)}
+.btn:hover{background:var(--au);color:var(--ob)}
+section.block{padding:clamp(5rem,11vw,9rem) 6vw;border-top:1px solid var(--line)}
+.showcase{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;max-width:1240px;margin:auto}
+.stage{position:relative;display:grid;place-items:center}
+.stage svg{position:relative;width:min(100%,480px);overflow:visible}
+.glow{position:absolute;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--m2) 24%,transparent),transparent 66%);transition:background 1.4s var(--ease)}
+.glow.bloom{animation:bloom 1.8s var(--ease)}
+@keyframes bloom{35%{transform:scale(1.14);filter:brightness(1.7)}}
+svg stop{transition:stop-color 1.4s var(--ease)}
+.s1{stop-color:var(--m1)}.s2{stop-color:var(--m2)}.s3{stop-color:var(--m3)}
+.facet{stroke:rgba(247,244,238,.55);stroke-width:.7;fill:var(--iv);opacity:.08;animation:facet 9s ease-in-out infinite}
+@keyframes facet{50%{opacity:.42}}
+.tabs{display:flex;flex-wrap:wrap;margin:2.4rem 0;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;background:none;border:0;color:#bdb8ae;padding:1rem 1.2rem 1rem 0;margin-right:1rem;cursor:pointer;transition:color .6s}
+.tabs button::after{content:"";position:absolute;left:0;right:1.2rem;bottom:-1px;height:1px;background:var(--au);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.tabs button[aria-selected=true]{color:var(--iv)}.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+#panel{transition:opacity .45s,transform .7s var(--ease)}#panel.out{opacity:0;transform:translateY(8px)}
+#panel h3{font-size:2rem;font-style:italic;margin-bottom:.6rem}
+#panel p{color:#cfcac0;max-width:30rem;min-height:4em}
+dl{margin-top:1.6rem}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}dd{text-align:right;font:400 1.1rem var(--serif)}
+.atelier{position:relative;overflow:hidden}
+.ghost{position:absolute;top:8%;right:-2vw;font:italic 300 clamp(8rem,24vw,22rem)/1 var(--serif);color:rgba(110,23,32,.3);pointer-events:none;will-change:transform}
+.atelier .wrap{position:relative;max-width:920px;margin:auto}
+.journey{position:relative;margin-top:4rem;padding-left:90px}
+.journey svg{position:absolute;left:0;top:0;width:60px;height:100%}
+.journey path{fill:none;stroke:var(--au);stroke-width:1;vector-effect:non-scaling-stroke}
+.journey article{padding:2.5rem 0 4.5rem;max-width:32rem;opacity:.25;transform:translateY(18px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.journey article.seen{opacity:1;transform:none}
+.journey h3{font-size:2rem;margin-bottom:.5rem}
+.invite{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(110,23,32,.55),transparent 70%)}
+.invite p{max-width:32rem;margin:1.4rem auto 2.4rem}
+footer{padding:2.5rem 6vw;border-top:1px solid var(--line);text-align:center}
+dialog{margin:auto;width:min(560px,92vw);max-height:90svh;background:#0d0b0b;color:var(--iv);border:1px solid var(--line);padding:clamp(1.6rem,5vw,3rem)}
+dialog[open]{animation:rise .9s var(--ease)}
+dialog[open]::backdrop{background:rgba(4,3,3,.82);backdrop-filter:blur(6px)}
+dialog.closing{opacity:0;transform:translateY(14px);transition:.45s var(--ease)}
+dialog h2{font-size:2.2rem;margin-bottom:1.4rem}
+.x{float:right;background:none;border:0;color:var(--au);cursor:pointer}
+label{display:block;margin-top:1.1rem;color:var(--au)}
+input,select,textarea{display:block;width:100%;background:transparent;color:var(--iv);border:0;border-bottom:1px solid var(--line);padding:.55rem 0;font:300 16px var(--sans);border-radius:0;transition:border-color .6s}
+input:focus,select:focus,textarea:focus{border-color:var(--au)}
+option{background:#0d0b0b}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+#preview p{white-space:pre-line;font:400 1.2rem/1.8 var(--serif);overflow-wrap:anywhere;border-block:1px solid var(--line);padding:1.2rem 0}
+[hidden]{display:none!important}
+@media(max-width:820px){.showcase{grid-template-columns:1fr}nav a:not(:last-child){display:none}.brand{font-size:1.05rem}.journey{padding-left:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="--m1:#77797d;--m2:#e9ebee;--m3:#a9adb3">
+
+<header>
+  <a class="brand" href="#top">J.R. DUNN</a>
+  <nav aria-label="Primary"><a href="#ring">The Solitaire</a><a href="#atelier">Atelier</a><a href="#visit">Appointments</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div>
+    <p class="label rise">Private Salon · Lighthouse Point, FL</p>
+    <h1 class="rise">Made for one<br>promise</h1>
+    <p class="lede rise" style="--d:.8s">J.R. Dunn Jewelers. Bespoke and bridal jewelry, considered quietly and made personally.</p>
+    <button class="btn rise" style="--d:1.15s" data-open>Request a private appointment</button>
+  </div>
+</section>
+
+<section class="block" id="ring">
+  <div class="showcase">
+    <div class="stage">
+      <div class="glow"></div>
+      <svg viewBox="0 0 400 420" role="img" aria-label="Solitaire diamond ring">
+        <defs>
+          <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="80" y1="150" x2="320" y2="400">
+            <stop class="s2" offset="0"/><stop class="s1" offset=".28"/><stop class="s2" offset=".52"/><stop class="s3" offset=".74"/><stop class="s1" offset="1"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="200" cy="400" rx="100" ry="8" fill="#000" opacity=".7"/>
+        <circle cx="200" cy="280" r="105" fill="none" stroke="url(#metal)" stroke-width="16"/>
+        <circle cx="200" cy="280" r="99" fill="none" stroke="#fff" stroke-width=".6" opacity=".45"/>
+        <g stroke="#f7f4ee" stroke-linejoin="round">
+          <path d="M146 112L172 82H228L254 112L200 170Z" fill="#171a20" stroke-width="1"/>
+          <polygon class="facet" points="146,112 172,82 180,112"/>
+          <polygon class="facet" style="animation-delay:-2s" points="172,82 200,112 180,112"/>
+          <polygon class="facet" style="animation-delay:-5s" points="172,82 228,82 200,112"/>
+          <polygon class="facet" style="animation-delay:-7s" points="228,82 220,112 200,112"/>
+          <polygon class="facet" style="animation-delay:-3s" points="228,82 254,112 220,112"/>
+          <polygon class="facet" style="animation-delay:-6s" points="146,112 180,112 200,170"/>
+          <polygon class="facet" style="animation-delay:-1s" points="180,112 200,112 200,170"/>
+          <polygon class="facet" style="animation-delay:-8s" points="200,112 220,112 200,170"/>
+          <polygon class="facet" style="animation-delay:-4s" points="220,112 254,112 200,170"/>
+        </g>
+        <path d="M188 176Q165 145 148 108M212 176Q235 145 252 108M186 176H214" fill="none" stroke="url(#metal)" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h2>The solitaire,<br>in your metal</h2>
+      <div class="tabs" role="tablist" aria-label="Metal finish">
+        <button role="tab" id="t0" aria-controls="panel" aria-selected="true">Platinum</button>
+        <button role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1">18K Yellow Gold</button>
+        <button role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1">18K Rose Gold</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="t0" aria-live="polite">
+        <h3></h3><p></p>
+        <dl><div><dt>Composition</dt><dd></dd></div><div><dt>Tone</dt><dd></dd></div><div><dt>Care</dt><dd></dd></div></dl>
+      </div>
+      <div class="actions"><button class="btn" data-open>Discuss this setting</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="block atelier" id="atelier">
+  <div class="ghost" aria-hidden="true">atelier</div>
+  <div class="wrap">
+    <h2>From first conversation<br><em>to final fitting</em></h2>
+    <div class="journey">
+      <svg viewBox="0 0 60 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M30 0C65 100 0 190 30 300S60 500 30 600"/></svg>
+      <article><h3>The conversation</h3><p>Bring a photograph, an heirloom, or only a feeling. We begin with the person who will wear it.</p></article>
+      <article><h3>The design</h3><p>Stone, setting and metal are weighed together until the proportions feel inevitable.</p></article>
+      <article><h3>The fitting</h3><p>The finished piece is tried on, checked for comfort and presented without hurry.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block invite" id="visit">
+  <h2>An hour set aside<br><em>for you</em></h2>
+  <p>Tell us what you are celebrating and when you would like to visit our Lighthouse Point salon.</p>
+  <button class="btn" data-open>Request a private appointment</button>
+</section>
+</main>
+
+<footer class="label">J.R. Dunn Jewelers · Bespoke &amp; Bridal Salon · Lighthouse Point, FL</footer>
+
+<dialog aria-labelledby="dtitle">
+  <button class="x" type="button" data-close>Close</button>
+  <h2 id="dtitle">Private appointment</h2>
+  <form>
+    <label>Your name<input name="Name" required autocomplete="name"></label>
+    <label>Email<input name="Email" type="email" required autocomplete="email"></label>
+    <label>Occasion<select name="Occasion"><option>Engagement ring</option><option>Wedding bands</option><option>Bespoke design</option><option>Anniversary</option></select></label>
+    <label>Preferred metal<select name="Metal"><option>Platinum</option><option>18K Yellow Gold</option><option>18K Rose Gold</option><option>Undecided</option></select></label>
+    <label>Preferred date<input name="Date" type="date" required></label>
+    <label>Anything we should know<textarea name="Note" rows="2"></textarea></label>
+    <div class="actions"><button class="btn">Preview request</button></div>
+  </form>
+  <div id="preview" hidden>
+    <p tabindex="-1"></p>
+    <small>This preview has not been sent. Copy it to share with the salon.</small>
+    <div class="actions"><button class="btn" type="button" id="copy">Copy request</button><button class="btn" type="button" id="edit">Edit details</button></div>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Metal finishes */
+const metals=[
+ ['Platinum','Cool, white and substantial. A composed setting that lets the diamond lead.','950 platinum','Natural white','Develops a soft patina','#77797d','#e9ebee','#a9adb3'],
+ ['18K Yellow Gold','Warm and enduring, with the depth of a classic heirloom.','75% fine gold','Rich champagne yellow','Periodic polishing','#8a6a24','#f7dfa0','#c49a43'],
+ ['18K Rose Gold','A gentle blush that flatters the skin and softens the silhouette.','75% fine gold, copper-rich','Warm rose','Periodic polishing','#8c5548','#f4c9b8','#c08270']];
+const tabs=$$('[role=tab]'),panel=$('#panel'),glow=$('.glow');let swap;
+function show(i){
+  const m=metals[i];
+  panel.querySelector('h3').textContent=m[0];panel.querySelector('p').textContent=m[1];
+  panel.querySelectorAll('dd').forEach((d,j)=>d.textContent=m[j+2]);
+  ['--m1','--m2','--m3'].forEach((v,j)=>document.body.style.setProperty(v,m[j+5]));
+}
+function pick(i){
+  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});
+  panel.setAttribute('aria-labelledby','t'+i);panel.classList.add('out');
+  glow.classList.remove('bloom');void glow.offsetWidth;glow.classList.add('bloom');
+  $('[name=Metal]').selectedIndex=i;
+  clearTimeout(swap);swap=setTimeout(()=>{show(i);panel.classList.remove('out')},calm?0:420);
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>pick(i);
+  t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(i+d+3)%3;tabs[n].focus();pick(n)};
+});
+show(0);
+
+/* Atmosphere: warm light and drifting dust */
+const cv=$('canvas'),cx=cv.getContext('2d');let W,H,dust=[],live=true;
+const aim={x:.5,y:.4},light={x:.5,y:.4};
+function size(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
+  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  dust=Array.from({length:Math.min(110,W/11|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,s:Math.random()*.12+.04,p:Math.random()*7}));
+  if(calm)draw(0);
+}
+function wash(x,y,r,c){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  light.x+=(aim.x-light.x)*.025;light.y+=(aim.y-light.y)*.025;
+  wash(W*(.5+Math.sin(t/9000)*.15),H*1.05,Math.max(W,H)*.7,'rgba(110,23,32,.38)');
+  wash(light.x*W,light.y*H,360,'rgba(223,190,106,.12)');
+  for(const p of dust){
+    p.y-=p.s;p.x+=Math.sin(t/4000+p.p)*.08;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);
+    cx.fillStyle=`rgba(240,222,176,${.18+.22*(1+Math.sin(t/2200+p.p))/2})`;cx.fill();
+  }
+}
+addEventListener('resize',size);size();
+$('.hero').onpointermove=e=>{const r=cv.getBoundingClientRect();aim.x=(e.clientX-r.left)/W;aim.y=(e.clientY-r.top)/H};
+new IntersectionObserver(e=>live=e[0].isIntersecting).observe(cv);
+
+/* Scroll: eased parallax and hairline drawing */
+const ghost=$('.ghost'),path=$('.journey path'),journey=$('.journey'),steps=$$('.journey article');let off=0,drawn=0;
+function frame(t){
+  if(live&&!calm)draw(t);
+  const a=$('#atelier').getBoundingClientRect(),j=journey.getBoundingClientRect();
+  const goal=Math.max(0,Math.min(1,(innerHeight*.75-j.top)/j.height));
+  drawn=calm?1:drawn+(goal-drawn)*.06;path.style.strokeDashoffset=1-drawn;
+  if(!calm){off+=(a.top*-.12-off)*.06;ghost.style.transform=`translateY(${off}px)`}
+  steps.forEach(s=>{if(calm||s.getBoundingClientRect().top<innerHeight*.8)s.classList.add('seen')});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* Appointment dialog */
+const dlg=$('dialog'),form=$('form'),preview=$('#preview'),out=preview.querySelector('p');
+const step=p=>{form.hidden=p;preview.hidden=!p;$('#copy').textContent='Copy request'};
+$$('[data-open]').forEach(b=>b.onclick=()=>{
+  const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());
+  form.elements.Date.min=n.toISOString().slice(0,10);step(false);dlg.showModal();
+});
+function shut(){dlg.classList.add('closing');setTimeout(()=>{dlg.close();dlg.classList.remove('closing')},calm?0:450)}
+$('[data-close]').onclick=shut;
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+dlg.onclick=e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()};
+form.onsubmit=e=>{e.preventDefault();out.textContent=[...new FormData(form)].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');step(true);out.focus()};
+$('#edit').onclick=()=>step(false);
+$('#copy').onclick=async e=>{
+  const b=e.target;
+  try{await navigator.clipboard.writeText(out.textContent);b.textContent='Request copied'}
+  catch{getSelection().selectAllChildren(out);b.textContent='Text selected, copy manually'}
+};
+</script>
+</body>
+</html>
